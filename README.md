@@ -4,6 +4,8 @@ Zero-dependency JavaScript CLI and ES module for **1:1 thermal tattoo stencil pr
 
 Calculates exact physical print dimensions, checks source pixel PPI against **Phomemo M08F (`203 DPI`)** and **Brother PocketJet (`300 DPI`)** thermal printers, plans multi-sheet sleeve tiling across **US Letter**, **Spirit Thermal Carrier Legal (`8.5" x 14"`)**, and **ISO A4** with **`0.25"` seam overlap + corner registration crosshairs**, and emits a standalone **1:1 printable calibration ruler PDF (`PDF 1.4`)** to catch OS/browser *"Fit to Page"* scaling drift before burning hectograph carbon paper.
 
+> **Live interactive demo (zero install)**: **[soler-yang.github.io/thermal-tattoo-stencil-pdf-calibrator](https://soler-yang.github.io/thermal-tattoo-stencil-pdf-calibrator/)**
+>
 > Looking for an interactive browser studio with photo-to-stencil conversion, virtual skin try-on, and direct thermal PDF export? Try **[Tattoo Stencil Online](https://tattoostencilonline.com/)** or the interactive **[1:1 Tattoo Stencil Size Calculator](https://tattoostencilonline.com/tattoo-stencil-size-calculator)**. For hardware comparisons (203 DPI vs. 300 DPI thermal carriers and Spirit paper), see the **[Best Tattoo Stencil Printer & Paper Guide](https://tattoostencilonline.com/guides/best-tattoo-stencil-printer-and-paper)**.
 
 ---

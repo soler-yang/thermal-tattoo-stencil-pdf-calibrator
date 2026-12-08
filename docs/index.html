@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1:1 Thermal Tattoo Stencil PDF Calibrator — 72.0 pt/in &amp; 203/300 DPI Tool</title>
+  <meta name="description" content="Free open-source 72.0 pt/in (28.35 pt/cm) thermal tattoo stencil print geometry calculator, Phomemo M08F 203 DPI / Brother PocketJet 300 DPI checker, multi-sheet tiling planner, and standalone 1:1 PDF calibration ruler generator.">
+  <style>
+    :root {
+      --bg: #111110;
+      --surface: #191917;
+      --surface-2: #22221f;
+      --border: #2f2f2b;
+      --ink: #f2f1ec;
+      --muted: #a6a59d;
+      --accent: #a78bfa;
+      --accent-ink: #111110;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 56px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; }
+    .sub { margin: 0; color: var(--muted); max-width: 660px; font-size: 14.5px; }
+    .top-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .pill.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: minmax(290px, 370px) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 16px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin: 10px 0 14px; color: var(--ink); }
+    .check-row input { width: auto; }
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14.5px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .stat .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat .v { font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .stat .s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .preview-box {
+      background: #0b0b0a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .preview-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .b-optimal, .b-ready { background: rgba(52, 211, 153, 0.14); color: var(--ok); }
+    .b-soft-edges { background: rgba(251, 191, 36, 0.14); color: var(--warn); }
+    .b-upscale-needed { background: rgba(248, 113, 113, 0.14); color: var(--bad); }
+    .resources {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .resources { grid-template-columns: 1fr; } }
+    .res-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .res-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .res-card p { margin: 0 0 8px; color: var(--muted); font-size: 13.5px; }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="kicker">Open-Source MIT Utility · Zero Dependencies</p>
+        <h1>1:1 Thermal Tattoo Stencil PDF Calibrator</h1>
+        <p class="sub">
+          Compute exact PostScript <strong>72.0 pt/in</strong> (<strong>28.35 pt/cm</strong>) print coordinates, check effective PPI for
+          Phomemo M08F (203 DPI) &amp; Brother PocketJet (300 DPI), plan multi-sheet sleeve tiling, and download a standalone 1:1 physical ruler PDF.
+        </p>
+      </div>
+      <div class="top-links">
+        <a class="pill primary" href="https://tattoostencilonline.com/">Open Full Stencil Studio</a>
+        <a class="pill" href="https://github.com/soler-yang/thermal-tattoo-stencil-pdf-calibrator">GitHub (MIT)</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card" aria-label="Calibration inputs">
+        <h2>Stencil &amp; Carrier Settings</h2>
+        <div class="row2">
+          <div>
+            <label for="unit">Input Units</label>
+            <select id="unit">
+              <option value="in" selected>Inches (in)</option>
+              <option value="cm">Centimeters (cm)</option>
+            </select>
+          </div>
+          <div>
+            <label for="paper">Paper / Thermal Carrier</label>
+            <select id="paper">
+              <option value="letter" selected>US Letter (8.5" x 11")</option>
+              <option value="legal">Spirit Legal (8.5" x 14")</option>
+              <option value="a4">ISO A4 (210 x 297 mm)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="w">Target Width</label>
+            <input id="w" type="number" step="0.1" min="0.5" max="36" value="4.5">
+          </div>
+          <div>
+            <label for="h">Target Height</label>
+            <input id="h" type="number" step="0.1" min="0.5" max="36" value="6.5">
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="margin">Margin (in)</label>
+            <input id="margin" type="number" step="0.05" min="0" max="1.5" value="0.35">
+          </div>
+          <div>
+            <label for="overlap">Seam Overlap (in)</label>
+            <input id="overlap" type="number" step="0.05" min="0" max="1" value="0.25">
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="pxw">Source Width (px)</label>
+            <input id="pxw" type="number" step="10" min="64" max="20000" value="1440">
+          </div>
+          <div>
+            <label for="pxh">Source Height (px)</label>
+            <input id="pxh" type="number" step="10" min="64" max="20000" value="2080">
+          </div>
+        </div>
+        <label class="check-row">
+          <input id="rotate" type="checkbox" checked>
+          Auto-rotate sheet to minimize carrier pages
+        </label>
+        <button id="dl" class="btn" type="button">Download 1:1 Calibration Ruler PDF</button>
+        <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">
+          Print at <strong>100% / Actual Size</strong> (disable <em>Fit to Page</em>) and verify the 1.00" / 5.0 cm bars with a physical ruler.
+        </p>
+      </section>
+
+      <section class="card" aria-label="Calculated print geometry">
+        <h2>PostScript Geometry &amp; Printer Readiness</h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="k">PostScript Size</div>
+            <div class="v" id="out-pt">324 x 468 pt</div>
+            <div class="s" id="out-phys">4.50" x 6.50" (11.43 x 16.51 cm)</div>
+          </div>
+          <div class="stat">
+            <div class="k">Carrier Sheets</div>
+            <div class="v" id="out-sheets">1 sheet</div>
+            <div class="s" id="out-grid">1 col x 1 row · portrait</div>
+          </div>
+          <div class="stat">
+            <div class="k">Effective PPI</div>
+            <div class="v" id="out-ppi">320.0 PPI</div>
+            <div class="s" id="out-grade">fine-line-crisp</div>
+          </div>
+        </div>
+
+        <div class="preview-box" id="svg-host" aria-label="Sheet layout preview"></div>
+
+        <h2 style="margin-top:6px">Thermal Hardware Check</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Printer Profile</th>
+              <th>Native DPI</th>
+              <th>Min Pixels</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="printer-rows"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="resources" aria-label="Related tattoo stencil resources">
+      <article class="res-card">
+        <h3><a href="https://tattoostencilonline.com/">Tattoo Stencil Online Studio</a></h3>
+        <p>Convert photos into clean Spirit-violet outlines locally in your browser with zero uploads, 100 printable flash sheets, and 10-year virtual skin try-on.</p>
+      </article>
+      <article class="res-card">
+        <h3><a href="https://tattoostencilonline.com/tattoo-stencil-size-calculator">1:1 Tattoo Stencil Size Calculator</a></h3>
+        <p>Body-zone sizing reference (forearm, wrist, upper arm, calf, chest, full sleeve) paired with direct 72.0 pt/in calibrated PDF output.</p>
+      </article>
+      <article class="res-card">
+        <h3><a href="https://tattoostencilonline.com/guides/best-tattoo-stencil-printer-and-paper">203 vs 300 DPI Thermal Printer Guide</a></h3>
+        <p>Practical comparison of Phomemo M08F, Brother PocketJet, Spirit Classic vs. Freehand hectograph paper, and avoiding browser print scaling errors.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>MIT Licensed · <a href="https://github.com/soler-yang/thermal-tattoo-stencil-pdf-calibrator">soler-yang/thermal-tattoo-stencil-pdf-calibrator</a></span>
+      <span>Built with exact PostScript 72.0 pt/in · Powered by <a href="https://tattoostencilonline.com/">Tattoo Stencil Online</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var PT_IN = 72;
+      var PT_CM = 72 / 2.54;
+      var PAPERS = {
+        letter: { label: 'US Letter (8.5" x 11")', w: 8.5, h: 11 },
+        legal: { label: 'Spirit Legal (8.5" x 14")', w: 8.5, h: 14 },
+        a4: { label: 'ISO A4 (210 x 297 mm)', w: 210 / 25.4, h: 297 / 25.4 }
+      };
+      var PRINTERS = [
+        { name: 'Phomemo M08F / MT800 (203 DPI)', dpi: 203, min: 203, crisp: 250 },
+        { name: 'Brother PocketJet PJ-773 / PJ-883', dpi: 300, min: 250, crisp: 300 },
+        { name: 'Epson EcoTank / Stencil Inkjet', dpi: 300, min: 250, crisp: 300 }
+      ];
+
+      function $(id) { return document.getElementById(id); }
+      function fmt(n, d) { return Number(n).toFixed(d == null ? 2 : d); }
+      function escPdf(s) { return String(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); }
+
+      function axisTiles(span, printable, overlap) {
+        if (span <= printable + 1e-6) return { count: 1, segs: [{ start: 0, span: span }] };
+        var step = Math.max(0.5, printable - overlap);
+        var count = Math.min(6, Math.ceil((span - overlap) / step));
+        var segs = [];
+        for (var i = 0; i < count; i++) {
+          var s = i * step;
+          var e = Math.min(span, s + printable);
+          segs.push({ start: s, span: e - s });
+        }
+        return { count: count, segs: segs };
+      }
+
+      function calc() {
+        var unit = $('unit').value;
+        var rawW = Math.max(0.5, Math.min(36, Number($('w').value) || 4.5));
+        var rawH = Math.max(0.5, Math.min(36, Number($('h').value) || 6.5));
+        var wIn = unit === 'cm' ? rawW / 2.54 : rawW;
+        var hIn = unit === 'cm' ? rawH / 2.54 : rawH;
+        var margin = Math.max(0, Math.min(1.5, Number($('margin').value) || 0.35));
+        var overlap = Math.max(0, Math.min(1, Number($('overlap').value) || 0.25));
+        var pxW = Math.max(64, Number($('pxw').value) || 1440);
+        var pxH = Math.max(64, Number($('pxh').value) || 2080);
+        var paper = PAPERS[$('paper').value] || PAPERS.letter;
+        var autoRot = $('rotate').checked;
+
+        function evalOri(ori) {
+          var pw = ori === 'landscape' ? paper.h : paper.w;
+          var ph = ori === 'landscape' ? paper.w : paper.h;
+          var x = axisTiles(wIn, pw - 2 * margin, overlap);
+          var y = axisTiles(hIn, ph - 2 * margin, overlap);
+          return { ori: ori, pw: pw, ph: ph, x: x, y: y, sheets: x.count * y.count };
+        }
+        var p = evalOri('portrait');
+        var l = autoRot ? evalOri('landscape') : null;
+        var chosen = l && l.sheets < p.sheets ? l : p;
+        var ppi = Math.min(pxW / wIn, pxH / hIn);
+        var grade = ppi < 150 ? 'undersampled-blur' : ppi < 203 ? 'adequate-bold-lines' : ppi < 300 ? 'thermal-203-ready' : 'fine-line-crisp';
+        return { wIn: wIn, hIn: hIn, margin: margin, overlap: overlap, pxW: pxW, pxH: pxH, paper: paper, chosen: chosen, ppi: ppi, grade: grade };
+      }
+
+      function render() {
+        var c = calc();
+        $('out-pt').textContent = fmt(c.wIn * PT_IN, 0) + ' x ' + fmt(c.hIn * PT_IN, 0) + ' pt';
+        $('out-phys').textContent = fmt(c.wIn, 2) + '" x ' + fmt(c.hIn, 2) + '" (' + fmt(c.wIn * 2.54, 2) + ' x ' + fmt(c.hIn * 2.54, 2) + ' cm)';
+        $('out-sheets').textContent = c.chosen.sheets + (c.chosen.sheets === 1 ? ' sheet' : ' sheets');
+        $('out-grid').textContent = c.chosen.x.count + ' col x ' + c.chosen.y.count + ' row · ' + c.chosen.ori;
+        $('out-ppi').textContent = fmt(c.ppi, 1) + ' PPI';
+        $('out-grade').textContent = c.grade;
+
+        // Render SVG preview of sheet grid
+        var cols = c.chosen.x.count;
+        var rows = c.chosen.y.count;
+        var cellW = c.chosen.pw * 16;
+        var cellH = c.chosen.ph * 16;
+        var gap = 10;
+        var svgW = cols * cellW + (cols - 1) * gap + 20;
+        var svgH = rows * cellH + (rows - 1) * gap + 20;
+        var parts = ['<svg viewBox="0 0 ' + fmt(svgW, 1) + ' ' + fmt(svgH, 1) + '" width="440" role="img" aria-label="Tile layout diagram">'];
+        for (var r = 0; r < rows; r++) {
+          for (var col = 0; col < cols; col++) {
+            var sx = 10 + col * (cellW + gap);
+            var sy = 10 + r * (cellH + gap);
+            var segX = c.chosen.x.segs[col];
+            var segY = c.chosen.y.segs[r];
+            parts.push('<rect x="' + fmt(sx, 1) + '" y="' + fmt(sy, 1) + '" width="' + fmt(cellW, 1) + '" height="' + fmt(cellH, 1) + '" rx="3" fill="#1d1d1b" stroke="#44443e" stroke-width="1"/>');
+            var bw = segX.span * 16;
+            var bh = segY.span * 16;
+            var bx = c.chosen.sheets === 1 ? sx + (cellW - bw) / 2 : sx + c.margin * 16;
+            var by = c.chosen.sheets === 1 ? sy + (cellH - bh) / 2 : sy + c.margin * 16;
+            parts.push('<rect x="' + fmt(bx, 1) + '" y="' + fmt(by, 1) + '" width="' + fmt(bw, 1) + '" height="' + fmt(bh, 1) + '" fill="rgba(167,139,250,0.18)" stroke="#a78bfa" stroke-width="1.3"/>');
+            parts.push('<text x="' + fmt(sx + 6, 1) + '" y="' + fmt(sy + 14, 1) + '" fill="#a6a59d" font-size="10" font-family="monospace">R' + (r + 1) + 'C' + (col + 1) + '</text>');
+          }
+        }
+        parts.push('</svg>');
+        $('svg-host').innerHTML = parts.join('');
+
+        // Render printer rows
+        var rowsHtml = PRINTERS.map(function (pr) {
+          var status = c.ppi >= pr.crisp ? 'optimal' : c.ppi >= pr.min ? 'ready' : c.ppi >= 150 ? 'soft-edges' : 'upscale-needed';
+          var minW = Math.ceil(c.wIn * pr.dpi);
+          var minH = Math.ceil(c.hIn * pr.dpi);
+          return '<tr><td>' + pr.name + '</td><td>' + pr.dpi + ' DPI</td><td>' + minW + ' x ' + minH + ' px</td><td><span class="badge b-' + status + '">' + status + '</span></td></tr>';
+        }).join('');
+        $('printer-rows').innerHTML = rowsHtml;
+      }
+
+      function buildPdf(c) {
+        var pageW = c.chosen.pw * PT_IN;
+        var pageH = c.chosen.ph * PT_IN;
+        var mPt = c.margin * PT_IN;
+        var ops = ['0 0 0 RG 0 0 0 rg'];
+        ops.push('BT /F1 9 Tf ' + fmt(mPt) + ' ' + fmt(pageH - 24) + ' Td (' + escPdf('1:1 THERMAL STENCIL CALIBRATION SHEET | ' + c.paper.label + ' (' + c.chosen.ori + ')') + ') Tj ET');
+        ops.push('BT /F1 8 Tf ' + fmt(mPt) + ' ' + fmt(pageH - 36) + ' Td (' + escPdf('Design: ' + fmt(c.wIn) + '" x ' + fmt(c.hIn) + '" (' + fmt(c.wIn * 2.54) + ' x ' + fmt(c.hIn * 2.54) + ' cm) | Print at 100% Actual Size') + ') Tj ET');
+        var bw = Math.min(c.wIn, c.chosen.pw - 2 * c.margin) * PT_IN;
+        var bh = Math.min(c.hIn, c.chosen.ph - 2 * c.margin) * PT_IN;
+        var bx = (pageW - bw) / 2;
+        var by = (pageH - bh) / 2;
+        ops.push('1 w ' + fmt(bx) + ' ' + fmt(by) + ' ' + fmt(bw) + ' ' + fmt(bh) + ' re S');
+        // 4.00" Imperial bar
+        var rx = mPt + 6;
+        var ry1 = mPt + 46;
+        ops.push('0.75 w ' + fmt(rx) + ' ' + fmt(ry1) + ' m ' + fmt(rx + 4 * PT_IN) + ' ' + fmt(ry1) + ' l S');
+        for (var i = 0; i <= 32; i++) {
+          var tx = rx + (i / 8) * PT_IN;
+          var th = i % 8 === 0 ? 14 : i % 4 === 0 ? 10 : 6;
+          ops.push(fmt(tx) + ' ' + fmt(ry1) + ' m ' + fmt(tx) + ' ' + fmt(ry1 + th) + ' l S');
+        }
+        ops.push('BT /F1 8 Tf ' + fmt(rx) + ' ' + fmt(ry1 - 11) + ' Td (Imperial Verify Bar: 4.00 in = 288.00 pt | 72.00 pt/in) Tj ET');
+        // 10.0 cm Metric bar
+        var ry2 = mPt + 14;
+        ops.push('0.75 w ' + fmt(rx) + ' ' + fmt(ry2) + ' m ' + fmt(rx + 10 * PT_CM) + ' ' + fmt(ry2) + ' l S');
+        for (var j = 0; j <= 20; j++) {
+          var mx = rx + (j / 2) * PT_CM;
+          var mh = j % 2 === 0 ? 12 : 6;
+          ops.push(fmt(mx) + ' ' + fmt(ry2) + ' m ' + fmt(mx) + ' ' + fmt(ry2 + mh) + ' l S');
+        }
+        ops.push('BT /F1 8 Tf ' + fmt(rx) + ' ' + fmt(ry2 - 11) + ' Td (Metric Verify Bar: 10.0 cm = 283.46 pt | 5.0 cm = 141.73 pt) Tj ET');
+        ops.push('BT /F1 7 Tf ' + fmt(mPt) + ' 10 Td (Generated locally at 72.0 pt/in | tattoostencilonline.com) Tj ET');
+
+        var stream = ops.join('\n') + '\n';
+        var objs = [
+          '<< /Type /Catalog /Pages 2 0 R >>',
+          '<< /Type /Pages /Kids [4 0 R] /Count 1 >>',
+          '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+          '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + fmt(pageW) + ' ' + fmt(pageH) + '] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>',
+          '<< /Length ' + stream.length + ' >>\nstream\n' + stream + 'endstream'
+        ];
+        var out = '%PDF-1.4\n';
+        var offs = [0];
+        for (var k = 0; k < objs.length; k++) {
+          offs.push(out.length);
+          out += (k + 1) + ' 0 obj\n' + objs[k] + '\nendobj\n';
+        }
+        var xref = out.length;
+        out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+        for (var n = 1; n <= objs.length; n++) out += String(offs[n]).padStart(10, '0') + ' 00000 n \n';
+        out += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+        return new Blob([out], { type: 'application/pdf' });
+      }
+
+      ['unit', 'paper', 'w', 'h', 'margin', 'overlap', 'pxw', 'pxh', 'rotate'].forEach(function (id) {
+        $(id).addEventListener('input', render);
+        $(id).addEventListener('change', render);
+      });
+      $('dl').addEventListener('click', function () {
+        var blob = buildPdf(calc());
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'thermal-stencil-1to1-calibration-ruler.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
