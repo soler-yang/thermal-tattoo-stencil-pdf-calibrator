@@ -1,0 +1,41 @@
+{
+  "name": "thermal-tattoo-stencil-pdf-calibrator",
+  "version": "1.0.0",
+  "description": "Zero-dependency PostScript 72.0 pt/in (28.35 pt/cm) thermal tattoo stencil print geometry, 203/300 DPI checker, multi-sheet tiling planner, and standalone 1:1 calibration ruler PDF generator.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./calibrator": "./src/calibrator.mjs",
+    "./ruler-pdf": "./src/ruler-pdf.mjs"
+  },
+  "bin": {
+    "stencil-calibrator": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "tattoo-stencil",
+    "thermal-printer",
+    "pdf-calibration",
+    "72-dpi",
+    "phomemo-m08f",
+    "brother-pocketjet",
+    "postscript",
+    "javascript"
+  ],
+  "homepage": "https://tattoostencilonline.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soler-yang/thermal-tattoo-stencil-pdf-calibrator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/soler-yang/thermal-tattoo-stencil-pdf-calibrator/issues"
+  },
+  "author": "soler-yang",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
