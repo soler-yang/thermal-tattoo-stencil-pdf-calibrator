@@ -98,6 +98,19 @@
       cursor: pointer;
     }
     .btn:hover { filter: brightness(1.06); }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .preset-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .cheatsheet { margin-top: 22px; }
+    .cheatsheet p.lead { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
     .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
     @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
     .stat {
@@ -179,6 +192,16 @@
     <div class="grid">
       <section class="card" aria-label="Calibration inputs">
         <h2>Stencil &amp; Carrier Settings</h2>
+        <div class="field">
+          <label>Quick Body-Zone Presets</label>
+          <div class="presets" role="group" aria-label="Body zone presets">
+            <button type="button" class="preset-btn" data-w="2.0" data-h="1.5" data-paper="letter">Wrist 2×1.5"</button>
+            <button type="button" class="preset-btn" data-w="4.5" data-h="6.5" data-paper="letter">Forearm 4.5×6.5"</button>
+            <button type="button" class="preset-btn" data-w="6.5" data-h="8.5" data-paper="letter">Upper Arm 6.5×8.5"</button>
+            <button type="button" class="preset-btn" data-w="5.5" data-h="9.0" data-paper="legal">Calf 5.5×9"</button>
+            <button type="button" class="preset-btn" data-w="11.0" data-h="16.0" data-paper="legal">Sleeve Tile 11×16"</button>
+          </div>
+        </div>
         <div class="row2">
           <div>
             <label for="unit">Input Units</label>
@@ -230,6 +253,10 @@
           <input id="rotate" type="checkbox" checked>
           Auto-rotate sheet to minimize carrier pages
         </label>
+        <label class="check-row">
+          <input id="mirror" type="checkbox" checked>
+          Mirror horizontal for thermal skin transfer (essential for lettering)
+        </label>
         <button id="dl" class="btn" type="button">Download 1:1 Calibration Ruler PDF</button>
         <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">
           Print at <strong>100% / Actual Size</strong> (disable <em>Fit to Page</em>) and verify the 1.00" / 5.0 cm bars with a physical ruler.
@@ -273,14 +300,53 @@
       </section>
     </div>
 
+    <section class="card cheatsheet" aria-label="203 DPI and 300 DPI thermal calibration cheat sheet">
+      <h2>203 vs 300 DPI Thermal Calibration &amp; PostScript Reference</h2>
+      <p class="lead">
+        Exact PostScript user-space values (<strong>72.0 pt/in</strong> = <strong>28.3465 pt/cm</strong>) and minimum raster pixel sizes to avoid jagged fine lines on Phomemo M08F / TP31 (203 DPI) and Brother PocketJet PJ-773 / PJ-883 (300 DPI) thermal carriers.
+        See also our step-by-step <a href="https://tattoostencilonline.com/guides/how-to-use-tattoo-stencil-paper">thermal stencil paper prep guide</a> and <a href="https://tattoostencilonline.com/guides/best-tattoo-stencil-printer-and-paper">203 vs 300 DPI printer comparison</a>.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Physical Span (in)</th>
+            <th>Metric (cm)</th>
+            <th>PostScript Points (pt)</th>
+            <th>203 DPI Thermal Min (px)</th>
+            <th>300 DPI Fine-Line Target (px)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2.00"</td><td>5.08 cm</td><td>144.00 pt</td><td>406 px</td><td>600 px</td></tr>
+          <tr><td>3.00"</td><td>7.62 cm</td><td>216.00 pt</td><td>609 px</td><td>900 px</td></tr>
+          <tr><td>4.00"</td><td>10.16 cm</td><td>288.00 pt</td><td>812 px</td><td>1,200 px</td></tr>
+          <tr><td>6.00"</td><td>15.24 cm</td><td>432.00 pt</td><td>1,218 px</td><td>1,800 px</td></tr>
+          <tr><td>8.00"</td><td>20.32 cm</td><td>576.00 pt</td><td>1,624 px</td><td>2,400 px</td></tr>
+          <tr><td>11.00"</td><td>27.94 cm</td><td>792.00 pt</td><td>2,233 px</td><td>3,300 px</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <section class="resources" aria-label="Related tattoo stencil resources">
       <article class="res-card">
         <h3><a href="https://tattoostencilonline.com/">Tattoo Stencil Online Studio</a></h3>
-        <p>Convert photos into clean Spirit-violet outlines locally in your browser with zero uploads, 100 printable flash sheets, and 10-year virtual skin try-on.</p>
+        <p>Convert photos into clean Spirit-violet outlines locally in your browser with zero uploads, watermark-free PNG &amp; 1:1 calibrated thermal PDF export, and no signup required.</p>
       </article>
       <article class="res-card">
         <h3><a href="https://tattoostencilonline.com/tattoo-stencil-size-calculator">1:1 Tattoo Stencil Size Calculator</a></h3>
         <p>Body-zone sizing reference (forearm, wrist, upper arm, calf, chest, full sleeve) paired with direct 72.0 pt/in calibrated PDF output.</p>
+      </article>
+      <article class="res-card">
+        <h3><a href="https://tattoostencilonline.com/printable-tattoo-stencils">124 Printable Tattoo Flash Stencils</a></h3>
+        <p>Browse 124 built-in printable fine-line, floral, skull, dragon, butterfly, and geometric flash outlines ready for calibrated thermal printing.</p>
+      </article>
+      <article class="res-card">
+        <h3><a href="https://tattoostencilonline.com/tattoo-lettering-stencil-generator">36-Font Tattoo Lettering Stencil Generator</a></h3>
+        <p>Compose script, blackletter, and serif tattoo lettering with Date-to-Roman and Text-to-ITU Morse converters plus automatic horizontal mirror flip.</p>
+      </article>
+      <article class="res-card">
+        <h3><a href="https://tattoostencilonline.com/tattoo-try-on">100% Local Virtual Skin Try-On</a></h3>
+        <p>Check placement scale, limb curvature, and 1-, 5-, and 10-year healed ink aging locally in the browser before committing to carbon transfer paper.</p>
       </article>
       <article class="res-card">
         <h3><a href="https://tattoostencilonline.com/guides/best-tattoo-stencil-printer-and-paper">203 vs 300 DPI Thermal Printer Guide</a></h3>
@@ -338,6 +404,7 @@
         var pxH = Math.max(64, Number($('pxh').value) || 2080);
         var paper = PAPERS[$('paper').value] || PAPERS.letter;
         var autoRot = $('rotate').checked;
+        var mirrored = $('mirror').checked;
 
         function evalOri(ori) {
           var pw = ori === 'landscape' ? paper.h : paper.w;
@@ -351,7 +418,7 @@
         var chosen = l && l.sheets < p.sheets ? l : p;
         var ppi = Math.min(pxW / wIn, pxH / hIn);
         var grade = ppi < 150 ? 'undersampled-blur' : ppi < 203 ? 'adequate-bold-lines' : ppi < 300 ? 'thermal-203-ready' : 'fine-line-crisp';
-        return { wIn: wIn, hIn: hIn, margin: margin, overlap: overlap, pxW: pxW, pxH: pxH, paper: paper, chosen: chosen, ppi: ppi, grade: grade };
+        return { wIn: wIn, hIn: hIn, margin: margin, overlap: overlap, pxW: pxW, pxH: pxH, paper: paper, chosen: chosen, ppi: ppi, grade: grade, mirrored: mirrored };
       }
 
       function render() {
@@ -359,7 +426,7 @@
         $('out-pt').textContent = fmt(c.wIn * PT_IN, 0) + ' x ' + fmt(c.hIn * PT_IN, 0) + ' pt';
         $('out-phys').textContent = fmt(c.wIn, 2) + '" x ' + fmt(c.hIn, 2) + '" (' + fmt(c.wIn * 2.54, 2) + ' x ' + fmt(c.hIn * 2.54, 2) + ' cm)';
         $('out-sheets').textContent = c.chosen.sheets + (c.chosen.sheets === 1 ? ' sheet' : ' sheets');
-        $('out-grid').textContent = c.chosen.x.count + ' col x ' + c.chosen.y.count + ' row · ' + c.chosen.ori;
+        $('out-grid').textContent = c.chosen.x.count + ' col x ' + c.chosen.y.count + ' row · ' + c.chosen.ori + (c.mirrored ? ' · mirrored' : ' · normal');
         $('out-ppi').textContent = fmt(c.ppi, 1) + ' PPI';
         $('out-grade').textContent = c.grade;
 
@@ -405,7 +472,7 @@
         var pageH = c.chosen.ph * PT_IN;
         var mPt = c.margin * PT_IN;
         var ops = ['0 0 0 RG 0 0 0 rg'];
-        ops.push('BT /F1 9 Tf ' + fmt(mPt) + ' ' + fmt(pageH - 24) + ' Td (' + escPdf('1:1 THERMAL STENCIL CALIBRATION SHEET | ' + c.paper.label + ' (' + c.chosen.ori + ')') + ') Tj ET');
+        ops.push('BT /F1 9 Tf ' + fmt(mPt) + ' ' + fmt(pageH - 24) + ' Td (' + escPdf('1:1 THERMAL STENCIL CALIBRATION SHEET | ' + c.paper.label + ' (' + c.chosen.ori + (c.mirrored ? ', MIRRORED TRANSFER' : '') + ')') + ') Tj ET');
         ops.push('BT /F1 8 Tf ' + fmt(mPt) + ' ' + fmt(pageH - 36) + ' Td (' + escPdf('Design: ' + fmt(c.wIn) + '" x ' + fmt(c.hIn) + '" (' + fmt(c.wIn * 2.54) + ' x ' + fmt(c.hIn * 2.54) + ' cm) | Print at 100% Actual Size') + ') Tj ET');
         var bw = Math.min(c.wIn, c.chosen.pw - 2 * c.margin) * PT_IN;
         var bh = Math.min(c.hIn, c.chosen.ph - 2 * c.margin) * PT_IN;
@@ -454,9 +521,18 @@
         return new Blob([out], { type: 'application/pdf' });
       }
 
-      ['unit', 'paper', 'w', 'h', 'margin', 'overlap', 'pxw', 'pxh', 'rotate'].forEach(function (id) {
+      ['unit', 'paper', 'w', 'h', 'margin', 'overlap', 'pxw', 'pxh', 'rotate', 'mirror'].forEach(function (id) {
         $(id).addEventListener('input', render);
         $(id).addEventListener('change', render);
+      });
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          $('unit').value = 'in';
+          $('w').value = btn.getAttribute('data-w');
+          $('h').value = btn.getAttribute('data-h');
+          $('paper').value = btn.getAttribute('data-paper');
+          render();
+        });
       });
       $('dl').addEventListener('click', function () {
         var blob = buildPdf(calc());

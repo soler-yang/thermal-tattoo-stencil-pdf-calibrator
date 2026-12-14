@@ -1,6 +1,6 @@
 {
   "name": "thermal-tattoo-stencil-pdf-calibrator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency PostScript 72.0 pt/in (28.35 pt/cm) thermal tattoo stencil print geometry, 203/300 DPI checker, multi-sheet tiling planner, and standalone 1:1 calibration ruler PDF generator.",
   "type": "module",
   "main": "./src/index.mjs",

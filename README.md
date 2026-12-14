@@ -6,7 +6,7 @@ Calculates exact physical print dimensions, checks source pixel PPI against **Ph
 
 > **Live interactive demo (zero install)**: **[soler-yang.github.io/thermal-tattoo-stencil-pdf-calibrator](https://soler-yang.github.io/thermal-tattoo-stencil-pdf-calibrator/)**
 >
-> Looking for an interactive browser studio with photo-to-stencil conversion, virtual skin try-on, and direct thermal PDF export? Try **[Tattoo Stencil Online](https://tattoostencilonline.com/)** or the interactive **[1:1 Tattoo Stencil Size Calculator](https://tattoostencilonline.com/tattoo-stencil-size-calculator)**. For hardware comparisons (203 DPI vs. 300 DPI thermal carriers and Spirit paper), see the **[Best Tattoo Stencil Printer & Paper Guide](https://tattoostencilonline.com/guides/best-tattoo-stencil-printer-and-paper)**.
+> Looking for a full zero-upload browser studio? Try **[Tattoo Stencil Online](https://tattoostencilonline.com/)** (watermark-free PNG & 1:1 calibrated thermal PDF export with no signup), the **[1:1 Tattoo Stencil Size Calculator](https://tattoostencilonline.com/tattoo-stencil-size-calculator)**, **[124 Printable Tattoo Flash Stencils](https://tattoostencilonline.com/printable-tattoo-stencils)**, **[36-Font Tattoo Lettering Stencil Generator](https://tattoostencilonline.com/tattoo-lettering-stencil-generator)**, or **[100% Local Virtual Skin Try-On](https://tattoostencilonline.com/tattoo-try-on)**. For thermal hardware & paper workflows, see the **[Best Tattoo Stencil Printer & Paper Guide](https://tattoostencilonline.com/guides/best-tattoo-stencil-printer-and-paper)** and **[How to Use Tattoo Stencil Paper](https://tattoostencilonline.com/guides/how-to-use-tattoo-stencil-paper)**.
 
 ---
 
